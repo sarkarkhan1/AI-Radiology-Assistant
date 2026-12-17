@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --color-charcoal-950: #0F1115;
+  --color-charcoal-900: #14171C;
+  --color-charcoal-850: #1A1D23;
+  --color-charcoal-800: #22262E;
+  --color-charcoal-700: #2C313C;
+  --color-deep-teal: #1E8C84;
+  --color-teal-bright: #4FD1C5;
+  --color-emerald-accent: #2EAD6B;
+  --color-coral-accent: #C94A38;
+  --color-research-blue: #3B82F6;
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #F1F5F9;
+    background-color: #121418;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #269A91;
+    outline-offset: 2px;
+  }
+}
+
+.bg-scientific-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
