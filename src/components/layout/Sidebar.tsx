@@ -41,11 +41,16 @@ export function Sidebar({ mobileOpen, onClose }: SidebarProps) {
 
   useEffect(() => {
     let active = true;
-    fetchGeminiStatus().then((status) => {
-      if (active) setGeminiStatus(status);
-    });
+    const loadStatus = () => {
+      fetchGeminiStatus().then((status) => {
+        if (active) setGeminiStatus(status);
+      });
+    };
+    loadStatus();
+    const timer = window.setInterval(loadStatus, 10000);
     return () => {
       active = false;
+      window.clearInterval(timer);
     };
   }, []);
 

@@ -5,7 +5,7 @@ import type {
 } from '../types/imageQuality';
 import { runBrowserQualityAssessment } from './imageQualityEngine';
 
-const DEFAULT_API_BASE = 'http://localhost:8001';
+const API_BASE = (import.meta.env.VITE_API_BASE as string | undefined)?.replace(/\/$/, '') ?? '';
 
 export async function assessAndEnhanceMedicalImage(
   file: File,
@@ -37,7 +37,7 @@ export async function assessAndEnhanceMedicalImage(
 
   try {
     const response = await fetch(
-      `${DEFAULT_API_BASE}/api/v1/quality/assess-and-enhance`,
+      `${API_BASE}/api/v1/quality/assess-and-enhance`,
       {
         method: 'POST',
         body: formData,

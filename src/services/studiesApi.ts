@@ -5,7 +5,7 @@ import type {
   DemoStudyRecord,
 } from '../types/studies';
 
-const DEFAULT_API_BASE = 'http://localhost:8001';
+const API_BASE = (import.meta.env.VITE_API_BASE as string | undefined)?.replace(/\/$/, '') ?? '';
 
 export const LOCAL_FALLBACK_STUDIES: DemoStudyRecord[] = [
   {
@@ -138,7 +138,7 @@ export async function fetchDemoStudies(
 
   try {
     const query = modality ? `?modality=${encodeURIComponent(modality)}` : '';
-    const resp = await fetch(`${DEFAULT_API_BASE}/api/v1/studies${query}`, {
+    const resp = await fetch(`${API_BASE}/api/v1/studies${query}`, {
       signal: controller.signal,
     });
     if (!resp.ok) {

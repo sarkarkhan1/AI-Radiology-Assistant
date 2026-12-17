@@ -118,9 +118,15 @@ This runs `tsc -b` followed by `vite build`, outputting static assets to `dist/`
 npm run preview
 ```
 
-### 5. Optional Python FastAPI Backend (Image Quality Module)
+### 5. Optional Python FastAPI Backend (Image Quality & Gemini Vision)
 
-The `/image-quality` page works locally in-browser via deterministic Canvas processing and automatically connects to the FastAPI backend if running:
+You can start both the FastAPI backend (`http://127.0.0.1:8001`) and Vite frontend (`http://localhost:5174`) together with:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\start-dev.ps1
+```
+
+Or run the backend manually:
 
 ```bash
 cd backend

@@ -1,6 +1,6 @@
 import type { ModalityId } from '../types/radiology';
 
-const DEFAULT_API_BASE = 'http://localhost:8001';
+const API_BASE = (import.meta.env.VITE_API_BASE as string | undefined)?.replace(/\/$/, '') ?? '';
 
 export interface GeminiStatusResponse {
   configured: boolean;
@@ -25,9 +25,9 @@ export interface GeminiAnalysisResponse {
 
 export async function fetchGeminiStatus(): Promise<GeminiStatusResponse> {
   const controller = new AbortController();
-  const timeout = window.setTimeout(() => controller.abort(), 2500);
+  const timeout = window.setTimeout(() => controller.abort(), 3000);
   try {
-    const resp = await fetch(`${DEFAULT_API_BASE}/api/v1/analyze/status`, {
+    const resp = await fetch(`${API_BASE}/api/v1/analyze/status`, {
       signal: controller.signal,
     });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
@@ -61,10 +61,17 @@ export async function analyzeScanWithGemini(params: {
     formData.append('clinical_question', params.clinicalQuestion.trim());
   }
 
-  const resp = await fetch(`${DEFAULT_API_BASE}/api/v1/analyze/image`, {
-    method: 'POST',
-    body: formData,
-  });
+  let resp: Response;
+  try {
+    resp = await fetch(`${API_BASE}/api/v1/analyze/image`, {
+      method: 'POST',
+      body: formData,
+    });
+  } catch {
+    throw new Error(
+      'Cannot connect to the FastAPI backend on port 8001. Please start the backend server (python -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8001) and try again.',
+    );
+  }
 
   if (!resp.ok) {
     let detail = `Gemini analysis request failed (HTTP ${resp.status})`;
